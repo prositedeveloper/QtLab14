@@ -182,14 +182,15 @@ bool ExchangeIO::loadJson(const QString &path, QList<ConversionRecord> *records,
         setError(error, QStringLiteral("Неподдерживаемая версия формата"));
         return false;
     }
-    if (!root.contains(QStringLiteral("records"))) {
+    const QJsonValue recordsValue = root.value(QStringLiteral("records"));
+    if (!recordsValue.isArray()) {
         setError(error, QStringLiteral("В файле нет массива records"));
         return false;
     }
 
     QList<ConversionRecord> loaded;
     int skipped = 0;
-    const QJsonArray array = root.value(QStringLiteral("records")).toArray();
+    const QJsonArray array = recordsValue.toArray();
     for (const QJsonValue &value : array) {
         const QJsonObject object = value.toObject();
         ConversionRecord record;
@@ -303,6 +304,12 @@ bool ExchangeIO::loadXml(const QString &path, QList<ConversionRecord> *records,
             if (reader.name() != QLatin1String("conversions")) {
                 setError(error,
                          QStringLiteral("Ожидался документ conversions"));
+                return false;
+            }
+            if (reader.attributes().value(QStringLiteral("formatVersion"))
+                != QLatin1String("1")) {
+                setError(error,
+                         QStringLiteral("Неподдерживаемая версия формата"));
                 return false;
             }
             rootSeen = true;
