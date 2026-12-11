@@ -1,0 +1,42 @@
+# Build directories and qmake output
+build/
+build-*/
+debug/
+release/
+Makefile
+Makefile.*
+*.pro.user
+*.pro.user.*
+.qmake.stash
+object_script.*
+*.o
+*.obj
+*.exe
+*.dll
+*.lib
+*.a
+*.pdb
+*.ilk
+moc_*.cpp
+moc_*.h
+qrc_*.cpp
+ui_*.h
+
+# IDE and editor files
+.vs/
+.vscode/
+.idea/
+*.autosave
+*.user
+
+# Runtime data: cache, journal and format comparison results
+rates.json
+journal.json
+compare_*.json
+compare_*.xml
+compare_*.csv
+
+# OS files
+Thumbs.db
+desktop.ini
+.DS_Store
